@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%8A%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Sympathy · unsent apologies</title>
+<meta name="description" content="Anonymous apologies, and kind words from strangers.">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">Sympathy</a>
+  <nav><a href="/">Apologies</a><a href="/privacy">Privacy</a></nav>
+</header>
+<main>
+  <h1>Words we never got to say</h1>
+  <p class="lede">Apologies left here anonymously. Strangers can answer with a few kind words.</p>
+
+  <details class="card" id="write">
+    <summary><strong>Leave an apology</strong> <span class="faint">anonymously</span></summary>
+    <form class="composer mt" id="apology-form" novalidate>
+      <label class="sr-only" for="apology-body">Your apology</label>
+      <textarea id="apology-body" maxlength="2000" placeholder="I'm sorry that…" required></textarea>
+      <div class="row"><span class="counter" id="apology-counter" aria-live="polite">0 / 2000</span>
+        <button class="btn btn-primary" type="submit" id="apology-submit" disabled>Share apology</button></div>
+      <p class="faint m0">No name or account. Every apology is screened before it appears.</p>
+      <div class="form-error" id="apology-error" role="alert"></div>
+    </form>
+  </details>
+
+  <h2 class="sr-only">Apologies</h2>
+  <div id="list-status" class="empty" aria-live="polite">Loading…</div>
+  <ul class="apology-list mt" id="apologies"></ul>
+</main>
+<footer class="site">Sympathy is a quiet place for unsent apologies and the strangers who answer them. Every comment and reaction here was left by a real visitor. <a href="/privacy">How anonymity works</a>.</footer>
+</div>
+<script src="/common.js"></script>
+<script src="/index.js"></script>
+</body>
+</html>

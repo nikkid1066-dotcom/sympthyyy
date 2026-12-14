@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%8A%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>An apology · Sympathy</title>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">Sympathy</a>
+  <nav><a href="/">Apologies</a><a href="/privacy">Privacy</a></nav>
+</header>
+<main id="main">
+  <a href="/" class="faint">← All apologies</a>
+  <article class="card mt" id="apology" aria-busy="true"><p class="muted">Loading…</p></article>
+
+  <section aria-labelledby="comments-title">
+    <div class="comments-head">
+      <h2 id="comments-title">Kind words <span class="faint" id="comment-count"></span></h2>
+      <div class="segmented" role="group" aria-label="Sort comments">
+        <button type="button" data-sort="oldest" aria-pressed="true">Oldest first</button>
+        <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
+      </div>
+    </div>
+    <div id="composer-slot"></div>
+    <div id="comments-status" aria-live="polite"></div>
+    <ul class="thread mt" id="comments"></ul>
+  </section>
+</main>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <form method="dialog" id="report-form">
+    <h2 id="report-title">Report this comment</h2>
+    <p class="faint m0">Your report is anonymous. A person reviews every report.</p>
+    <fieldset class="reasons" id="report-reasons"><legend class="sr-only">Reason</legend></fieldset>
+    <label for="report-note" class="faint">Anything else we should know? (optional)</label>
+    <textarea id="report-note" maxlength="300" class="short"></textarea>
+    <div class="form-error" id="report-error" role="alert"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-outline" id="report-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="report-submit">Send report</button>
+    </div>
+  </form>
+</dialog>
+<footer class="site">Sympathy is a quiet place for unsent apologies and the strangers who answer them. Every comment and reaction here was left by a real visitor. <a href="/privacy">How anonymity works</a>.</footer>
+</div>
+<script src="/common.js"></script>
+<script src="/apology.js"></script>
+</body>
+</html>

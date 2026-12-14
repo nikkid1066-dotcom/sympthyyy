@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%8A%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Moderation · Sympathy</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="/">Sympathy</a>
+  <nav><a href="/">Apologies</a><a href="/privacy">Privacy</a></nav>
+</header>
+<main>
+  <h1>Moderation</h1>
+  <form id="login" class="card composer" hidden>
+    <label for="token">Admin token</label>
+    <input type="password" id="token" autocomplete="current-password" required>
+    <div class="form-error" id="login-error" role="alert"></div>
+    <div class="row"><span></span><button class="btn btn-primary" type="submit">Sign in</button></div>
+  </form>
+  <div id="panel" hidden>
+    <div class="bar">
+      <p class="faint m0" id="ai-status"></p>
+      <button class="btn btn-quiet" id="logout" type="button">Sign out</button>
+    </div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="pending" aria-selected="true">Waiting for review <span class="badge" data-count="pending"></span></button>
+      <button role="tab" data-tab="reported" aria-selected="false">Reported <span class="badge" data-count="reported"></span></button>
+      <button role="tab" data-tab="hidden" aria-selected="false">Hidden <span class="badge" data-count="hidden"></span></button>
+      <button role="tab" data-tab="approved" aria-selected="false">Published</button>
+      <button role="tab" data-tab="removed" aria-selected="false">Removed</button>
+      <button role="tab" data-tab="apologies" aria-selected="false">Apologies <span class="badge" data-count="apologies_pending"></span></button>
+      <button role="tab" data-tab="blocks" aria-selected="false">Blocks</button>
+    </div>
+    <div id="admin-list" class="admin-grid" aria-live="polite"></div>
+  </div>
+</main>
+<footer class="site">Sympathy is a quiet place for unsent apologies and the strangers who answer them. Every comment and reaction here was left by a real visitor. <a href="/privacy">How anonymity works</a>.</footer>
+</div>
+<script src="/common.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
