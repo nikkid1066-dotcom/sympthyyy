@@ -7,12 +7,19 @@ let apiFor = null;
 
 export default {
   async fetch(request, env) {
-    if (!api || apiFor !== env) {
-      api = createApi({ db: env.DB, secret: env.SERVER_SECRET, adminToken: env.ADMIN_TOKEN, env, secureCookies: true });
-      apiFor = env;
-    }
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) {
+      if (!api || apiFor !== env) {
+        try {
+          api = createApi({ db: env.DB, secret: env.SERVER_SECRET, adminToken: env.ADMIN_TOKEN, env, secureCookies: true });
+          apiFor = env;
+        } catch {
+          // Most likely SERVER_SECRET has not been added yet (Worker → Settings → Variables and Secrets).
+          return new Response(JSON.stringify({ error: 'Sympathy is still being set up. Please try again in a few minutes.' }), {
+            status: 503, headers: { 'Content-Type': 'application/json', ...SECURITY_HEADERS },
+          });
+        }
+      }
       return api(request, { ip: request.headers.get('CF-Connecting-IP') || '' });
     }
     if (/^\/a\/[\w-]+\/?$/.test(url.pathname)) {

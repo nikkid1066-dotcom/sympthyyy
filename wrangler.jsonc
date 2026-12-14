@@ -11,6 +11,8 @@
     "run_worker_first": ["/api/*", "/a/*"]
   },
   // The database is created automatically on the first deploy. Tables are created on first request.
+  "workers_dev": true,
+  "preview_urls": false,
   "d1_databases": [{ "binding": "DB", "database_name": "sympathy" }]
   // Secrets (set in the Cloudflare dashboard or with `npx wrangler secret put NAME`):
   //   SERVER_SECRET  long random string
